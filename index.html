@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX Team Wrapped 2026</title>
+<meta name="description" content="Un año de ideas, pruebas y charlas. Lo mejor fue compartirlo entre los tres.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UX Team Wrapped 2026">
+<meta property="og:description" content="Un año de ideas, pruebas y charlas. Lo mejor fue compartirlo entre los tres.">
+<meta property="og:url" content="https://silvianacimento.github.io/ux-team-wrapped-2026/">
+<meta property="og:image" content="https://silvianacimento.github.io/ux-team-wrapped-2026/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='12' fill='%23c6ff2b'/%3E%3Cg fill='%231b36ff'%3E%3Ccircle cx='19' cy='21' r='9.500'/%3E%3Ccircle cx='33' cy='21' r='9.500'/%3E%3Cpath d='M12.500 27.500 26 41l13.500-13.500L26 14z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;800&family=Unbounded:wght@700;900&display=swap">
+<style>
+/* Idea: dos círculos y un cuadrado (Belu, Sil, Pablo) recorren las doce pantallas y al final arman un corazón. */
+:root{color-scheme:light;--violet:#6a1bff;--blue:#1b36ff;--lime:#c6ff2b;--sky:#86dcff;--ink:#140b3d;--bg:var(--violet)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:500 16px/1.5 Figtree,system-ui,sans-serif;transition:background .5s;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer;background:var(--ink);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:20px;max-width:1240px;margin:auto;align-items:start}
+#stage{display:grid;justify-items:center;gap:12px}
+#story{width:min(100%,calc((100dvh - 140px)*.8));min-width:min(100%,300px)}
+#bars{display:flex;gap:4px;margin-bottom:4px}
+#bars button{flex:1;min-height:32px;padding:0;background:none;border-radius:6px}
+#bars i{display:block;height:6px;border-radius:3px;background:#140b3d55;overflow:hidden}
+#bars b{display:block;height:100%;width:0;background:#fff}
+#c{display:block;width:100%;aspect-ratio:4/5;border-radius:18px;cursor:pointer;touch-action:pan-y;box-shadow:0 0 0 3px var(--ink)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(100%,calc((100dvh - 140px)*.8));min-width:min(100%,300px)}
+.nav div{display:flex;gap:8px}
+.nav div button{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}
+.nav #play{border-radius:12px}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.nav #edit{justify-self:end;background:#fff;color:var(--ink)}
+button{transition:transform .15s}button:not(:disabled):active{transform:scale(.94)}
+.nav output{justify-self:start;white-space:nowrap;background:#fff;border-radius:12px;min-height:44px;padding:10px 14px;font-weight:800;font-variant-numeric:tabular-nums}
+main.open{grid-template-columns:minmax(0,1fr) 340px}
+@media(max-width:680px){main,main.open{grid-template-columns:minmax(0,1fr);padding:12px 16px 24px}}
+@media(min-width:681px) and (max-width:860px){main.open{grid-template-columns:minmax(0,1fr) 290px;gap:16px;padding:16px}}
+</style>
+<main>
+<section id="stage" aria-label="Pantallas del Wrapped">
+  <h1 class="sr">UX Team Wrapped 2026</h1>
+  <div id="story">
+    <div id="bars"></div>
+    <canvas id="c" width="1080" height="1350" role="img" aria-describedby="alt"></canvas>
+    <p id="alt" class="sr"></p>
+  </div>
+
+  <div class="nav">
+    <output id="pos">1 / 12</output>
+    <div>
+      <button id="prev" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="play" aria-label="Pausar"><svg viewBox="0 0 24 24"><path id="pi" d="M9 6v12M15 6v12"/></svg></button>
+      <button id="next" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button id="edit" aria-expanded="false" aria-controls="panel">Editar</button>
+  </div>
+</section>
+
+<style>
+#panel{background:#fff;border-radius:18px;box-shadow:0 0 0 3px var(--ink);padding:18px;display:grid;gap:18px}
+#panel h2{font:700 17px/1.2 Unbounded,system-ui,sans-serif;margin:0 0 10px}
+#panel p{margin:8px 0 0;font-size:14px;line-height:1.4}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:2px 10px;align-items:center;padding:6px 0}
+.f label{font-weight:600;line-height:1.25}
+.f small{display:block;font-size:13px;font-weight:500}
+.f input{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:0 10px;font-size:18px;font-weight:800;text-align:right;background:#fff}
+.f.off input{border-style:dashed}
+.act{display:grid;gap:8px}
+#pdf{background:var(--lime);color:var(--ink)}
+.link{background:none;color:var(--ink);text-decoration:underline;padding:0;justify-self:start}
+#panel :focus-visible{outline-color:var(--violet);box-shadow:none}
+</style>
+<aside id="panel" hidden aria-label="Panel de edición">
+  <section>
+    <h2>Números</h2>
+    <div id="fields"></div>
+    <button class="link" id="reset">Volver a los números originales</button>
+  </section>
+  <section>
+    <h2>Descargar</h2>
+    <div class="act" id="acts">
+      <button id="pdf">Todo en PDF</button>
+      <button id="png">PNG de esta pantalla</button>
+      <button id="zip">Todas en PNG (.zip)</button>
+          </div>
+    <p id="msg" role="status"></p>
+  </section>
+</aside>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i), W=1080, H=1350, M=80, L=W-2*M;
+const V='#6a1bff', B='#1b36ff', G='#c6ff2b', S='#86dcff', K='#140b3d', O='#ffffff';
+const BG=[V,G,B,S,G,B,V,B,K,G,V,S], DUR=[7,8,10,8,11,13,9,9,9,9,9,8], STILL=7;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Datos ---------- */
+const FIELDS=[
+  ['dailies','Dailies programadas','Estimación: lunes a viernes, sin descontar feriados',261],
+  ['minutos','Minutos programados','Estimación de minutos programados, no hablados',15660],
+  ['temasux','Temas de UX','Los 12 de la lista en pantalla',12],
+  ['mensajes','Mensajes en el chat','Pendiente',null],
+  ['prompts','Prompts enviados a IA','Pendiente',null]];
+const orig=()=>Object.fromEntries(FIELDS.map(f=>[f[0],f[3]]));
+const KEY='ux-wrapped-2026';
+let st={n:orig()};
+const load=s=>{if(s&&s.n)st={n:{...orig(),...s.n}}};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+/* Qué se ve de cada métrica: el número, su frase o null (vacía: la pantalla se acomoda sin ella) */
+// Frase que reemplaza al número mientras esté vacío
+const QS='Quién sabe cuántos', NQ='No quiero saber cuántos...', FR={mensajes:QS,prompts:NQ};
+const val=k=>st.n[k]??FR[k]??null;
+
+/* ---------- Herramientas de dibujo ---------- */
+let x,t;                       // contexto y segundo actual
+const ease=p=>1-(1-p)**4, back=p=>{const c=1.6;return 1+(c+1)*(p-1)**3+c*(p-1)**2};
+const r=(d,l=.7)=>Math.min(1,Math.max(0,(t-d)/l));
+const disp=(s,w=900)=>`${w} ${s}px Unbounded, "Arial Black", sans-serif`, body=(s,w=600)=>`${w} ${s}px Figtree, Arial, sans-serif`;
+const lines=(s,w)=>s.split('\n').flatMap(q=>{const a=wrap(q,w);if(a.length<2)return a;let lo=w/2,hi=w;while(hi-lo>4){const m=(lo+hi)/2;wrap(q,m).length>a.length?lo=m:hi=m}return wrap(q,hi)});
+function wrap(s,w){const out=[];for(const par of s.split('\n')){let l='';for(const p of par.split(' ')){const n=l?l+' '+p:p;if(l&&x.measureText(n).width>w){out.push(l);l=p}else l=n}out.push(l)}return out}
+/* Texto con entrada desde abajo, línea por línea. Devuelve la y siguiente. */
+function txt(s,px,y,font,size,col,d,{w=L,lh=1.2,al='left'}={}){
+  x.font=font;x.textAlign=al;x.textBaseline='alphabetic';
+  lines(s,w).forEach((l,i)=>{const p=ease(r(d+i*.09));if(p>0){x.save();x.beginPath();x.rect(0,y-size*1.05,W,size*1.4);x.clip();x.globalAlpha=p;x.fillStyle=col;x.fillText(l,px,y+(1-p)*size*1.1);x.restore()}y+=size*lh});
+  return y}
+function fitSize(s,w,max){x.font=disp(100);return Math.min(max,100*w/x.measureText(s).width)}
+/* Número gigante estirado para llenar una caja */
+function big(v,px,top,w,h,col,d){
+  const p=r(d,1.3), e=ease(p), s=typeof v==='number'?fmt(v*(calm?1:e)):v, full=typeof v==='number'?fmt(v):v;
+  x.font=disp(400);x.textAlign='left';x.textBaseline='alphabetic';
+  const m=x.measureText(full), bw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight, bh=m.actualBoundingBoxAscent;
+  const sy=h/bh, sx=Math.min(w/bw,sy*1.2), g=back(r(d,.6));
+  if(p<=0)return bw*sx;
+  x.save();x.translate(px,top+h);x.scale(sx,sy*Math.max(0,g));x.fillStyle=col;x.fillText(s,m.actualBoundingBoxLeft,0);x.restore();
+  return bw*sx}
+const circ=(cx,cy,R,c)=>{if(R<=0)return;x.fillStyle=c;x.beginPath();x.arc(cx,cy,R,0,7);x.fill()};
+const sq=(cx,cy,R,a,c)=>{if(R<=0)return;x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle=c;x.fillRect(-R,-R,2*R,2*R);x.restore()};
+/* Corazón = dos círculos + un cuadrado girado. k: 0 separados, 1 armado */
+function heart(cx,cy,R,k,cols){const o=1-k, q=R*Math.SQRT1_2;
+  sq(cx,cy+o*R*1.6,R,Math.PI/4+o*2,cols[1]);
+  circ(cx-q-o*R*1.7,cy-q-o*R*.6,R,cols[0]);circ(cx+q+o*R*1.7,cy-q-o*R*.6,R,cols[2])}
+const wob=(a,f=1,ph=0)=>Math.sin(t*f+ph)*a;
+
+/* Cartelitos en filas parejas: redondos o cuadrados, como las formas del equipo */
+function chips(list,y,h,f,d){x.font=body(f,800);const g=13,rows=[[]];let w=0;
+  for(const s of list){const cw=x.measureText(s).width+48;if(w&&w+cw>L){rows.push([]);w=0}rows.at(-1).push([s,cw]);w+=cw+g}
+  let i=0;for(const row of rows){const add=(L-row.reduce((a,c)=>a+c[1],0)-g*(row.length-1))/row.length;let px=M;
+    for(const [s,cw] of row){const w=cw+add,p=back(r(d+i*.13,.5));
+      if(p>0){x.save();x.translate(px+w/2,y+h/2);x.scale(p,p);x.fillStyle=[S,O,G][i%3];x.beginPath();x.roundRect(-w/2,-h/2,w,h,i%2?10:h/2);x.fill();x.font=body(f,800);x.fillStyle=K;x.textAlign='center';x.textBaseline='middle';x.fillText(s,0,2);x.restore()}
+      px+=w+g;i++}y+=h+g}}
+/* Dibujos de las pasiones, centrados en 0,0 */
+const ICON=[
+  c=>{x.save();x.rotate(.6+wob(.08,3));x.fillStyle=c;x.beginPath();x.roundRect(-17,-8,34,92,[6,6,17,17]);x.fill();circ(0,-38,42,c);x.strokeStyle=S;x.lineWidth=6;x.beginPath();x.moveTo(-40,-26);x.lineTo(40,-26);x.moveTo(-34,-52);x.lineTo(34,-52);x.stroke();x.restore()},
+  c=>{x.save();x.translate(0,-Math.abs(wob(12,3)));x.rotate(t*.8);circ(0,0,66,c);circ(0,0,57,O);const P=(R,o,cx=0,cy=0)=>{x.beginPath();for(let i=0;i<5;i++){const a=o+i*Math.PI*.4;x.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a))}x.closePath();x.fillStyle=c;x.fill()};P(23,0);x.strokeStyle=c;x.lineWidth=6;for(let i=0;i<5;i++){const a=i*Math.PI*.4;x.beginPath();x.moveTo(20*Math.cos(a),20*Math.sin(a));x.lineTo(46*Math.cos(a),46*Math.sin(a));x.stroke();x.save();x.beginPath();x.arc(0,0,60,0,7);x.clip();P(20,a+Math.PI,56*Math.cos(a),56*Math.sin(a));x.restore()}x.restore()},
+  c=>{const o=-.16-.14*Math.max(0,Math.sin(t*3));x.fillStyle=c;x.beginPath();x.roundRect(-72,-22,144,84,8);x.fill();x.save();x.translate(-72,-26);x.rotate(o);x.beginPath();x.roundRect(0,-32,144,30,6);x.fill();x.fillStyle=G;for(let i=0;i<3;i++){x.beginPath();x.moveTo(20+i*44,-32);x.lineTo(38+i*44,-32);x.lineTo(26+i*44,-2);x.lineTo(8+i*44,-2);x.fill()}x.restore()},
+  c=>{x.fillStyle=c;x.fillRect(-4,-74,8,26);circ(0,-76,10,c);x.beginPath();x.roundRect(-64,-50,128,108,24);x.fill();const b=Math.sin(t*1.7)>.97?2:15;x.fillStyle=V;for(const e of[-27,27]){x.beginPath();x.ellipse(e,-10,15,b,0,0,7);x.fill()}x.beginPath();x.ellipse(0,32,11,13+wob(3,4),0,0,7);x.fill()}];
+
+/* ---------- Temas del chat ---------- */
+const TEMAS_UX=['Experiencias digitales','Inteligencia artificial','Sistema de diseño','Prototipos','UX writing','Investigación','Trabajo con otras áreas','Organización','Métricas','Planificación','Herramientas','Mate y café'];
+const TEMAS=['Backstreet Boys','River','Películas','Dios mío, la IA'];
+
+/* ---------- Frases del chat: por pantalla, conversaciones con fecha, mensajes [quién, texto] y remate ---------- */
+const CHATS=[
+ [{f:'19 de noviembre',m:[['Belu','Soy una desquiciada con Copilot, jajaja'],['Sil','POR ESO SE QUEDA SIN CRÉDITOS, jaj']],r:'Experimentar tiene su costo.'},
+  {f:'2 de diciembre',m:[['Sil','Nuestro stepper murió. Ya es legacy.'],['Pablo','Qué rápido crecen.']],r:'En paz descanse, stepper.'}],
+ [{f:'17 de junio',m:[['Sil','Es una hermosura este flujo, ¡los felicito!'],['Pablo','Belu la rompe, yo solo pongo la cara en las calls']],r:'División de tareas perfecta.'},
+  {f:'30 de junio',m:[['Pablo','¿Hacemos la daily? Con Belu estamos en la ofi, así buscamos sala'],['Sil','Busquen sala, así salen los chismes, ja'],['Pablo','Jaja']],r:'La daily tenía agenda adicional.'}]];
+const WHO={Belu:[S,K],Pablo:[K,O],Sil:[V,O]};
+/* Cada conversación es una tarjeta con su fecha, y cierra con un remate pegado en el borde.
+   Sil a la derecha y el resto a la izquierda; cada quien con su forma de la portada. */
+function perlitas(title,chats,hi,tag){
+  const tl=title.split('\n'),z=Math.min(...tl.map(q=>fitSize(q,L,150))),av=92,pad=26,gap=16,X=M-24,CW=W-2*X;
+  const top=txt(title,M-4,84+z*.78,disp(z),z,hi,.1,{lh:1.1})-z*1.1+52;
+  // El tamaño de letra más grande con el que entra todo
+  let size=50,cards,free;
+  do{size--;x.font=body(size,800);const lh=size*1.16;
+    cards=chats.map(c=>{const b=c.m.map(([n,m])=>{const l=lines(m,CW-2*pad-av-16-60-70);return{n,l,w:Math.max(...l.map(q=>x.measureText(q).width))+60,h:Math.max(av,l.length*lh+34)}});return{...c,b,h:92+b.reduce((a,q)=>a+q.h+gap,0)+44}});
+    free=1276-top-cards.reduce((a,c)=>a+c.h,0)-66*(cards.length-1)}while(free<0&&size>34);
+  const lh=size*1.16,ex=Math.min(40,free/cards.length);let y=top+Math.min(20,free/4),d=.6,i=0;
+  for(const c of cards){
+    const p=back(r(d,.5)),cy=y+c.h/2;d+=.35;
+    if(p>0){x.save();x.translate(W/2,cy);x.scale(p,p);x.fillStyle=O;x.beginPath();x.roundRect(-CW/2,-c.h/2,CW,c.h,44);x.fill();
+      x.fillStyle=K;x.font=body(32,800);x.textAlign='center';x.textBaseline='middle';x.fillText(c.f,0,-c.h/2+46);
+      const dw=x.measureText(c.f).width/2+22;for(const g of[-1,1]){x.fillRect(g>0?dw:-CW/2+pad,-c.h/2+44,CW/2-pad-dw,3)}x.restore()}
+    let by=y+84;
+    for(const b of c.b){const right=b.n==='Sil',[col,ink]=WHO[b.n],q=back(r(d,.5)),ax=right?X+CW-pad-av/2:X+pad+av/2,bx=right?ax-av/2-16-b.w:ax+av/2+16,ay=by+b.h-av/2;
+      if(q>0){x.save();x.translate(ax,ay);x.scale(q,q);x.translate(-ax,-ay);
+        b.n==='Pablo'?sq(ax,ay,av/2-3,wob(.05,1.5,i),col):circ(ax,ay,av/2,col);
+        x.font=body(30,800);x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';x.fillText(b.n,ax,ay+2);
+        x.fillStyle=col;x.beginPath();x.roundRect(bx,by,b.w,b.h,right?[34,34,8,34]:[34,34,34,8]);x.fill();
+        x.font=body(size,800);x.fillStyle=ink;x.textAlign='left';b.l.forEach((l,j)=>x.fillText(l,bx+30,by+b.h/2+(j-(b.l.length-1)/2)*lh+2));x.restore()}
+      by+=b.h+gap;d+=.7;i++}
+    // Remate: etiqueta inclinada del lado contrario al último mensaje
+    const q=back(r(d+.1,.45));d+=.65;x.font=disp(35,700);const rw=x.measureText(c.r).width+56,left=c.b.at(-1).n==='Sil';
+    if(q>0){x.save();x.translate(left?X+20+rw/2:X+CW-20-rw/2,y+c.h+4);x.rotate((left?-1:1)*-.03);x.scale(q,q);x.fillStyle=tag[0];x.beginPath();x.roundRect(-rw/2,-37,rw,74,14);x.fill();x.font=disp(35,700);x.fillStyle=tag[1];x.textAlign='center';x.textBaseline='middle';x.fillText(c.r,0,2);x.restore()}
+    y+=c.h+66+ex}
+}
+
+/* ---------- Las doce pantallas ---------- */
+const slides=[
+function(){ // 1. Nuestro año
+  const s=fitSize('WRAPPED',L,240);
+  txt('UX TEAM',M-6,90+s*.74,disp(s),s,O,.1);
+  txt('WRAPPED',M-6,90+s*1.74,disp(s),s,G,.22);
+  const a=back(r(.5,.8)),b=back(r(.65,.8)),c=back(r(.8,.8)), y=715;
+  x.save();
+  circ(232,y-30+wob(10,1.2),200*a,S);
+  circ(864,y-20+wob(10,1,2),184*c,O);
+  sq(552,y+30+wob(8,1.1,1),152*b,.12+wob(.05,.7),G);
+  x.restore();
+  txt('Belu',212,y,disp(84),84,K,.95,{al:'center'});
+  txt('Pablo',552,y+56,disp(76),76,K,1.1,{al:'center'});
+  txt('Sil',880,y+12,disp(92),92,K,1.25,{al:'center'});
+  txt('Un año de ideas, pruebas\ny charlas. Lo mejor fue\ncompartirlo entre los tres.',M,1136,body(48,800),48,O,1.5,{lh:1.2});
+  big('2026',W-M-290,1112,290,150,S,1.9);
+},
+function(){ // 2. Somos tres
+  big('3',M,90,500,740,V,.1);
+  circ(822+wob(10),240,150*back(r(.6)),B);sq(884,500+wob(8,1.2,1),122*back(r(.75)),.25+wob(.06,.8),K);circ(726,712+wob(8,1,2),112*back(r(.9)),S);
+  const z=fitSize('Distintas miradas.',L,90);
+  txt('personas.\nDistintas miradas.\nUn mismo equipo.',M-3,998,disp(z),z,K,1,{lh:1.32});
+},
+function(){ // 3. Las dailies de siempre
+  const n=val('dailies'), m=val('minutos');
+  txt('Las dailies de siempre',M,130,disp(46,700),46,O,.1);
+  let y=180;
+  if(n!=null){big(n,M,180,L,320,G,.25);txt('Dailies programadas',M,570,body(54,800),54,O,.9);y=615}
+  // Un punto por cada daily
+  const N=typeof n==='number'?Math.min(n,600):0, cols=Math.max(12,Math.ceil(Math.sqrt(N*3.22))), pt=L/cols, rows=Math.ceil(N/cols), sh=Math.min(1,(n==null?560:262)/(rows*pt));
+  const on=r(1.1,1.6)*N;
+  for(let i=0;i<N&&i<on;i++){const cx=M+(i%cols+.5)*pt,cy=y+((i/cols|0)+.5)*pt*sh;circ(cx,cy,pt*sh*(.34+.07*Math.sin(t*2.2-(i%cols)*.35-(i/cols|0)*.3)),i%7===3?G:S)}
+  if(m!=null){const w=big(m,M,925,460,112,O,2);txt('Minutos reservados\npara encontrarnos',M+w+34,970,body(42,800),42,O,2.3,{lh:1.18})}
+  txt('Para compartir ideas, dudas y resolver cosas.',M,1116,body(40),40,S,2.7);
+  txt('Y en esas charlas aprendimos a pensar juntos.',M,1204,body(54,800),54,O,3.1,{lh:1.16});
+},
+function(){ // 4. Hablamos un montón
+  const n=val('mensajes');
+  txt('Hablamos un montón',M,130,disp(42,700),42,K,.1);
+  if(n===QS){const z=fitSize('Quién sabe',L,150);txt('Quién sabe\ncuántos',M-4,300,disp(z),z,V,.25,{lh:1.02})}
+  else big(n,M,180,L,280,V,.25);
+  txt('Mensajes compartidos',M,532,body(54,800),54,K,.9);
+  // Burbujas
+  [['Preguntas.',M,O,K,0],['Ideas.',W-M,V,O,1],['Revisiones.',M+60,G,K,0],['Decisiones.',W-M-30,B,O,1],['Y algún que otro meme.',M,O,K,0,1]].forEach(([s,px,c,ink,right,smile],i)=>{
+    const p=back(r(1.2+i*.35,.5));if(p<=0)return;
+    const y=640+i*108+wob(4,1.3,i);x.font=body(50,800);const w=x.measureText(s).width+76+(smile?74:0);
+    x.save();x.translate(right?px:px,y);x.scale(p,p);if(right)x.translate(-w,0);
+    x.fillStyle=c;x.beginPath();x.roundRect(0,-47,w,94,right?[47,47,8,47]:[47,47,47,8]);x.fill();
+    x.fillStyle=ink;x.textAlign='left';x.textBaseline='middle';x.fillText(s,38,3);
+    if(smile){const cx=w-62;circ(cx,0,29,G);x.fillStyle=K;circ(cx-10,-7,4.5,K);circ(cx+10,-7,4.5,K);x.beginPath();x.arc(cx,3,15,0,Math.PI);x.fill()}
+    x.restore()});
+  // Alguien está escribiendo
+  const p=back(r(3,.5));if(p>0){x.save();x.translate(W-M-140,1072);x.scale(p,p);x.fillStyle=K;x.beginPath();x.roundRect(0,-38,140,76,[38,38,8,38]);x.fill();for(let i=0;i<3;i++)circ(40+i*30,-6*Math.max(0,Math.sin(t*5-i*.8)),9,S);x.restore()}
+  txt('Porque entre tantas charlas, también construimos algo lindo como equipo.',M,1206,body(48,800),48,K,3.2,{lh:1.2});
+},
+function(){ // 5. Perlitas del chat
+  perlitas('Que nunca nos falte\nel humor',CHATS[0],V,[B,O]);
+},
+function(){ // 6. También pasó esto
+  perlitas('También pasó esto',CHATS[1],G,[G,K]);
+},
+function(){ // 7. Hablamos de todo
+  const n=val('temasux');
+  txt('También hablamos de UX',M,130,disp(44,700),44,O,.1);
+  if(n!=null)big(n,M,180,L,300,G,.25);
+  txt('Temas principales de conversación',M,n!=null?546:210,body(54,800),54,O,.9);
+  chips(TEMAS_UX,n!=null?588:260,n!=null?74:92,n!=null?37:44,1.1);
+  txt('A veces pensamos distinto, debatimos un montón,',M,1100,body(46,800),46,O,2.9,{lh:1.16});
+  txt('pero siempre encontramos cómo resolverlo juntos.',M,1212,body(46,800),46,G,3.2,{lh:1.16});
+},
+function(){ // 8. Hablamos de temas más importantes también
+  const z=fitSize('nuestras pasiones',L,120);
+  txt('Y también\nhablamos de\nnuestras pasiones',M-4,88+z*.78,disp(z),z,G,.1,{lh:1.12});
+  txt('Fuera del trabajo, también hay mucho para charlar',M,446,body(44,800),44,O,.7,{lh:1.18});
+  // Una ficha por pasión, con su dibujo
+  const tw=(L-20)/2,th=270;
+  TEMAS.forEach((s,i)=>{const p=back(r(1.1+i*.25,.6));if(p<=0)return;const [c,ink]=[[S,K],[O,K],[G,K],[V,O]][i];
+    x.save();x.translate(M+tw/2+(i%2)*(tw+20),546+th/2+(i>>1)*(th+20));x.scale(p,p);x.fillStyle=c;x.beginPath();x.roundRect(-tw/2,-th/2,tw,th,(i+(i>>1))%2?16:64);x.fill();
+    x.save();x.translate(0,-32);ICON[i](ink);x.restore();
+    x.font=body(44,800);x.fillStyle=ink;x.textAlign='center';x.textBaseline='alphabetic';x.fillText(s,0,th/2-32);x.restore()});
+  txt('No todo es UX, por suerte.',M,1210,body(48,800),48,O,2.6);
+  txt('También nos une lo que nos apasiona.',M,1270,body(48,800),48,G,2.9);
+},
+function(){ // 9. Este año probamos de todo con IA
+  const n=val('prompts');
+  const top=566;
+  txt('Este año probamos de todo con IA',M,130,disp(42,700),42,O,.1);
+  if(n===NQ){const z=fitSize('saber cuántos...',L,150);txt('No quiero\nsaber cuántos...',M-4,296,disp(z),z,S,.25,{lh:1.2})}
+  else big(n,M,180,L,270,S,.25);
+  txt('Prompts enviados a IA',M,524,body(54,800),54,O,.9);
+  // Campo digital: círculos y cuadrados que se transforman y se conectan
+  const bot=758,cs=W/15,rows=Math.max(2,Math.floor((bot-top)/cs));
+  for(let j=0;j<rows;j++)for(let i=0;i<15;i++){
+    const cx=(i+.5)*cs,cy=top+(j+.5)*cs,e=ease(r(.7+i*.05+j*.06,.5)),q=Math.sin(i*.75+t*1.1+j*1.7)*Math.cos(j*.9-t*.7+i*.35),R=cs*(.16+.3*Math.abs(q))*e,c=q>.35?G:q>0?V:q>-.45?B:S;
+    if(q>.35&&i<14){x.fillStyle=G;x.fillRect(cx,cy-5*e,cs*e,10*e)}
+    x.fillStyle=c;x.beginPath();x.roundRect(cx-R,cy-R,2*R,2*R,q>0?R:R*.12);x.fill()}
+  ['Probamos.','Aprendimos.','Volvimos a probar.'].forEach((s,i)=>txt(s,M,850+i*70,disp(56,700),56,i===2?G:O,1.4+i*.3));
+  txt('Nuevas formas de investigar, pensar y diseñar.',M,1086,body(40),40,O,2.7);
+  txt('La IA nos ayudó a explorar. Lo mejor fue aprender juntos.',M,1198,body(54,800),54,S,3.1,{lh:1.16});
+},
+function(){ // 10. Nuestro mayor logro
+  txt('¿Cuál fue nuestro mayor logro de 2026?',M,146,disp(62,700),62,K,.1,{lh:1.16});
+  const k=ease(r(1.2,1.3)),puls=1+(k===1?.012*Math.sin(t*4):0);
+  if(t>.9)heart(W/2,712,245*puls*back(r(.9,.5)),k,k>.97?[B,B,B]:[V,K,B]);
+  txt('FUE EL',W/2,632,disp(106),106,O,2.4,{al:'center'});
+  txt('EQUIPO.',W/2,752,disp(106),106,G,2.6,{al:'center'});
+  const h=ease(r(3.3,.6))*212;x.fillStyle=B;x.fillRect(0,H-h,W,h);
+  txt('Si 2026 nos enseñó algo, es que las mejores experiencias también se diseñan en equipo.',M,1208,body(43,800),43,O,3.5,{lh:1.2,w:790});
+  const g=back(r(3.9,.5));if(g>0)heart(W-M-44,1246,28*g*(1+.06*Math.sin(t*4)),1,[G,G,G]);
+},
+function(){ // 11. Qué va a pasar
+  const q=fitSize('¿Qué va a pasar con UX?',L,80),z=fitSize('Ni idea, jajaja.',L,130);
+  txt('¿Qué va a pasar con UX?',M-2,144,disp(q,700),q,O,.1);
+  txt('Ni idea, jajaja.',M-4,276,disp(z),z,G,.6);
+  txt('Pero mientras tanto, acá estamos los tres, dando lo mejor.',M,386,body(54,800),54,O,1.1,{lh:1.2});
+  // Los tres llegan por separado y terminan pegados
+  const k=1-ease(r(1.7,1.2)),y=700;
+  circ(W/2-236-k*560,y+wob(9,1.6),142,S);circ(W/2+236+k*560,y+wob(9,1.6,2),142,O);sq(W/2,y+k*900+wob(9,1.6,1),126,.1+k*2+wob(.04,1.1),G);
+  big('JUNTOS.',M,956,L,300,O,2.7);
+},
+function(){ // 12. Gracias
+  // Papelitos con las formas del equipo
+  for(let i=0;i<46;i++){const u=(i*.618)%1,y=((i*97)%760+t*(46+i%5*14))%800-40,e=Math.min(1,(760-y)/120)*r(.9,.6),px=20+u*(W-40)+wob(16,1.2,i),c=[G,O,B,V][i%4],R=12+i%4*3;i%2?circ(px,y,R*e,c):sq(px,y,R*.9*e,t*1.4+i,c)}
+  const k=ease(r(.4,1)),puls=1+(k===1?.014*Math.sin(t*4):0);
+  heart(W/2,440,196*puls*back(r(.2,.6)),k,k>.97?[V,V,V]:[V,B,V]);
+  const a=fitSize('GRACIAS',L,240),b=fitSize('POR ESTE 2026',L,240);
+  txt('GRACIAS',W/2,900,disp(a),a,K,1.1,{al:'center'});
+  txt('POR ESTE 2026',W/2,900+b*1.16,disp(b),b,V,1.4,{al:'center'});
+  // Firma: el círculo de Sil de la portada
+  circ(W/2,1178+wob(5,1.4),108*back(r(1.9,.6)),O);
+  txt('Sil',W/2,1200+wob(5,1.4),disp(62),62,K,2.1,{al:'center'});
+}];
+const ALT=()=>{const v=(k,l)=>{const n=val(k);return n==null?'':(typeof n==='string'?n:fmt(n))+' '+l+'. '};return[
+ 'UX Team Wrapped 2026. Belu, Pablo y Sil. Un año de ideas, pruebas y charlas. Lo mejor fue compartirlo entre los tres.',
+ '3 personas. Distintas miradas. Un mismo equipo.',
+ 'Las dailies de siempre. '+v('dailies','dailies programadas')+v('minutos','minutos reservados para encontrarnos')+'Para compartir ideas, dudas y resolver cosas. Y en esas charlas aprendimos a pensar juntos.',
+ 'Hablamos un montón. '+v('mensajes','mensajes compartidos')+'Preguntas. Ideas. Revisiones. Decisiones. Y algún que otro meme. Porque entre tantas charlas, también construimos algo lindo como equipo.',
+ ...['Que nunca nos falte el humor','También pasó esto'].map((h,i)=>h+'. '+CHATS[i].map(c=>c.f+'. '+c.m.map(m=>m[0]+': '+m[1]).join('. ')+'. '+c.r).join(' ')),
+ 'También hablamos de UX. '+v('temasux','temas principales de conversación')+TEMAS_UX.join(', ')+'. A veces pensamos distinto, debatimos un montón, pero siempre encontramos cómo resolverlo juntos.',
+ 'Y también hablamos de nuestras pasiones. Fuera del trabajo, también hay mucho para charlar. '+TEMAS.join(', ')+'. No todo es UX, por suerte. También nos une lo que nos apasiona.',
+ 'Este año probamos de todo con IA. '+v('prompts','prompts enviados a IA')+'Probamos. Aprendimos. Volvimos a probar. Nuevas formas de investigar, pensar y diseñar. La IA nos ayudó a explorar. Lo mejor fue aprender juntos.',
+ '¿Cuál fue nuestro mayor logro de 2026? Fue el equipo. Si 2026 nos enseñó algo, es que las mejores experiencias también se diseñan en equipo.',
+ '¿Qué va a pasar con UX? Ni idea, jajaja. Pero mientras tanto, acá estamos los tres, dando lo mejor. Juntos.',
+ 'Gracias por este 2026. Sil.']};
+function draw(ctx,i,time){x=ctx;t=time;x.save();x.beginPath();x.rect(0,0,W,H);x.clip();x.fillStyle=BG[i];x.fillRect(0,0,W,H);slides[i]();x.restore()}
+
+/* ---------- Reproductor ---------- */
+const Z=slides.length-1, ctx=$('c').getContext('2d');
+let cur=0,old=-1,oldT=0,time=0,last=0,playing=!calm,dirty=true;
+$('bars').innerHTML=slides.map((_,i)=>`<button data-i="${i}" aria-label="Ir a la pantalla ${i+1}"><i><b></b></i></button>`).join('');
+const fill=[...document.querySelectorAll('#bars b')];
+function go(i,user){
+  i=Math.max(0,Math.min(Z,i));
+  if(i!==cur){old=calm?-1:cur;oldT=calm?STILL:time;cur=i}
+  time=calm?STILL:0;dirty=true;ui()}
+function ui(){
+  document.documentElement.style.setProperty('--bg',BG[cur]===K?B:BG[cur]);
+  $('pos').textContent=(cur+1)+' / '+slides.length;$('prev').disabled=cur===0;$('next').disabled=cur===Z;
+  $('play').setAttribute('aria-label',playing?'Pausar':'Reproducir');$('pi').setAttribute('d',playing?'M9 6v12M15 6v12':'M8 5l11 7-11 7z');$('play').hidden=calm;
+  $('alt').textContent=ALT()[cur];
+  $('bars').querySelectorAll('button').forEach((b,i)=>b.toggleAttribute('aria-current',i===cur))}
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing||dirty||time<STILL&&!calm){
+    if(!calm)time+=dt;
+    if(old>=0&&time<.55){ // la pantalla nueva entra dentro de una forma que crece
+      draw(ctx,old,oldT);const q=ease(time/.55),R=q*900;ctx.save();ctx.beginPath();
+      if(cur%2){ctx.translate(W/2,H/2);ctx.rotate(q*.8);ctx.rect(-R,-R,2*R,2*R);ctx.rotate(-q*.8);ctx.translate(-W/2,-H/2)}else ctx.arc(W/2,H/2,R,0,7);
+      ctx.clip();draw(ctx,cur,time);ctx.restore()
+    }else{old=-1;draw(ctx,cur,time)}
+    dirty=false;
+    if(playing&&time>=DUR[cur]){if(cur<Z)go(cur+1);else{playing=false;ui()}}
+    fill.forEach((b,i)=>b.style.width=(i<cur?100:i>cur?0:calm?100:Math.min(100,time/DUR[cur]*100))+'%')}
+  requestAnimationFrame(frame)}
+
+/* ---------- Panel ---------- */
+$('fields').innerHTML=FIELDS.map(f=>`<div class="f"><label for="n-${f[0]}">${f[1]}<small id="s-${f[0]}">${f[2]}</small></label><input id="n-${f[0]}" inputmode="numeric" autocomplete="off" placeholder="${FR[f[0]]?'?':'X'}" aria-describedby="s-${f[0]}"></div>`).join('');
+function fillForm(){for(const [k,,note,o] of FIELDS){const e=$('n-'+k);e.value=st.n[k]==null?'':fmt(st.n[k]);mark(k)}}
+function mark(k){const f=FIELDS.find(f=>f[0]===k),miss=st.n[k]==null;$('n-'+k).parentNode.classList.toggle('off',miss);$('s-'+k).textContent=miss?(FR[k]?'Vacío: “'+FR[k]+'”':'Pendiente'):f[2]==='Pendiente'?'Cargado':f[2]}
+const changed=()=>{save();ui();dirty=true};
+for(const [k] of FIELDS){const e=$('n-'+k);
+  const slide={dailies:2,minutos:2,temasux:6,mensajes:3,prompts:8}[k];
+  e.addEventListener('focus',()=>{playing=false;if(cur!==slide)go(slide);else ui()});
+  e.addEventListener('input',()=>{const d=e.value.replace(/\D/g,'').slice(0,9);st.n[k]=d?+d:null;e.value=d?fmt(+d):'';mark(k);time=STILL;changed()})}
+$('reset').addEventListener('click',()=>{st.n=orig();fillForm();changed()});
+$('edit').hidden=location.hash!=='#editar';addEventListener('hashchange',()=>{$('edit').hidden=location.hash!=='#editar'});
+$('edit').addEventListener('click',()=>{const o=$('panel').hidden;$('panel').hidden=!o;document.querySelector('main').classList.toggle('open',o);$('edit').textContent=o?'Cerrar':'Editar';$('edit').setAttribute('aria-expanded',o);if(o&&innerWidth<=680)$('panel').scrollIntoView({behavior:calm?'auto':'smooth'})});
+$('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('prev').addEventListener('click',()=>go(cur-1));$('next').addEventListener('click',()=>go(cur+1));
+const toggle=()=>{playing=!playing;if(playing&&time>=DUR[cur])cur===Z?go(0):time=0;ui()};
+$('play').addEventListener('click',toggle);
+let down=null;$('c').addEventListener('pointerdown',e=>down=e.clientX);
+$('c').addEventListener('pointerup',e=>{if(down==null)return;const d=e.clientX-down,b=$('c').getBoundingClientRect();down=null;go(Math.abs(d)>40?cur+(d<0?1:-1):cur+((e.clientX-b.left)/b.width<.33?-1:1))});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'&&!calm){e.preventDefault();toggle()}});
+
+/* ---------- Descargas ---------- */
+const still=i=>{const c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'),i,STILL);return c};
+const blob=(c,type,q)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('imagen')),type,q));
+const name=i=>`ux-wrapped-2026-${i+1}.png`;
+const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xedb88320:n>>>1;return n>>>0});
+const crc=u=>{let c=~0;for(const b of u)c=crcT[(c^b)&255]^c>>>8;return ~c>>>0};
+function zip(files){ // zip sin compresión: los PNG ya vienen comprimidos
+  const out=[],dir=[];let off=0;const enc=new TextEncoder(),now=new Date(),dt=(now.getFullYear()-1980)<<9|(now.getMonth()+1)<<5|now.getDate();
+  for(const [n,u] of files){const nm=enc.encode(n),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46)),s=crc(u);
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,dt,true);h.setUint32(14,s,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,nm.length,true);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,dt,true);c.setUint32(16,s,true);c.setUint32(20,u.length,true);c.setUint32(24,u.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    out.push(h,nm,u);dir.push(c,nm);off+=30+nm.length+u.length}
+  const size=dir.reduce((a,d)=>a+d.byteLength,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+  return new Blob([...out,...dir,e],{type:'application/zip'})}
+function pdf(jpgs){ // una página de 1080 × 1350 por pantalla
+  const enc=new TextEncoder(),out=[],pos=[];let len=0;
+  const put=d=>{const u=typeof d==='string'?enc.encode(d):d;out.push(u);len+=u.length},obj=(n,...d)=>{pos[n]=len;put(n+' 0 obj\n');d.forEach(put);put('\nendobj\n')};
+  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,`<</Type/Pages/Count ${jpgs.length}/Kids[${jpgs.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+  jpgs.forEach((u,i)=>{const n=3+i*3,s=`q ${W} 0 0 ${H} 0 0 cm /I Do Q`;
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I ${n+1} 0 R>>>>/Contents ${n+2} 0 R>>`);
+    obj(n+1,`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${u.length}>>stream\n`,u,'\nendstream');
+    obj(n+2,`<</Length ${s.length}>>stream\n${s}\nendstream`)});
+  const at=len,N=pos.length;put(`xref\n0 ${N}\n0000000000 65535 f \n`+pos.slice(1).map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);
+  return new Blob(out,{type:'application/pdf'})}
+const bytes=async b=>new Uint8Array(await b.arrayBuffer());
+const say=s=>$('msg').textContent=s;
+let dl=null;const btn=['pdf','png','zip'];
+btn.forEach(b=>$(b).disabled=true);
+async function out(make,filename){
+  btn.forEach(b=>$(b).disabled=true);say('Preparando el archivo…');
+  try{await fonts;await dl.save({filename,data:await make()});say('Listo: '+filename+'.')}
+  catch(e){say('No se descargó el archivo. Podés volver a intentarlo.')}
+  btn.forEach(b=>$(b).disabled=false)}
+$('png').addEventListener('click',()=>out(()=>blob(still(cur),'image/png'),name(cur)));
+$('zip').addEventListener('click',()=>out(async()=>{const f=[];for(let i=0;i<=Z;i++)f.push([name(i),await bytes(await blob(still(i),'image/png'))]);return zip(f)},'ux-wrapped-2026.zip'));
+$('pdf').addEventListener('click',()=>out(async()=>{const f=[];for(let i=0;i<=Z;i++)f.push(await bytes(await blob(still(i),'image/jpeg',.95)));return pdf(f)},'ux-wrapped-2026.pdf'));
+dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}};
+(async()=>{
+  if(dl)btn.forEach(b=>$(b).disabled=false);else{btn.forEach(b=>$(b).hidden=true);say('Las descargas no están disponibles en esta vista. Abrí la página desde tu cuenta de Claude.')}})();
+
+/* ---------- Inicio ---------- */
+const fonts=Promise.all(['900 80px Unbounded','700 40px Unbounded','500 30px Figtree','600 40px Figtree','800 50px Figtree'].map(f=>document.fonts.load(f,'Añ¿2'))).catch(()=>{});
+fonts.then(()=>{dirty=true});
+window.claude?.hot?.snapshot?.(()=>({st,cur}));
+const start=d=>{if(d?.st){load(d.st);cur=d.cur|0;}fillForm();if(calm)time=STILL;ui()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+Promise.race([fonts,new Promise(k=>setTimeout(k,1500))]).then(()=>requestAnimationFrame(n=>{last=n;frame(n)}));
+}
+</script>
+</body>
+</html>
