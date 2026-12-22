@@ -274,8 +274,8 @@ function(){ // 4. Hablamos un montón
 function(){ // 5. Perlitas del chat
   perlitas('Que nunca nos falte\nel humor',CHATS[0],V,[B,O]);
 },
-function(){ // 6. Esto pasó de verdad
-  perlitas('Esto pasó de verdad',CHATS[1],G,[G,K]);
+function(){ // 6. También pasó esto
+  perlitas('También pasó esto',CHATS[1],G,[G,K]);
 },
 function(){ // 7. Hablamos de todo
   const n=val('temasux');
@@ -357,7 +357,7 @@ const ALT=()=>{const v=(k,l)=>{const n=val(k);return n==null?'':(typeof n==='str
  '3 personas. Distintas miradas. Un mismo equipo.',
  'Las dailies de siempre. '+v('dailies','dailies programadas')+v('minutos','minutos reservados para encontrarnos')+'Para compartir ideas, dudas y resolver cosas. Y en esas charlas aprendimos a pensar juntos.',
  'Hablamos un montón. '+v('mensajes','mensajes compartidos')+'Preguntas. Ideas. Revisiones. Decisiones. Y algún que otro meme. Porque entre tantas charlas, construimos algo lindo como equipo.',
- ...['Que nunca nos falte el humor','Esto pasó de verdad'].map((h,i)=>h+'. '+CHATS[i].map(c=>c.f+'. '+c.m.map(m=>m[0]+': '+m[1]).join('. ')+'. '+c.r).join(' ')),
+ ...['Que nunca nos falte el humor','También pasó esto'].map((h,i)=>h+'. '+CHATS[i].map(c=>c.f+'. '+c.m.map(m=>m[0]+': '+m[1]).join('. ')+'. '+c.r).join(' ')),
  'Hablamos de UX, obvio. '+v('temasux','temas principales de conversación')+TEMAS_UX.join(', ')+'. A veces pensamos distinto, debatimos un montón, pero siempre encontramos cómo resolverlo juntos.',
  'Y hablamos de nuestras pasiones. Fuera del trabajo hay mucho para charlar. '+TEMAS.join(', ')+'. No todo es UX, por suerte. Nos une lo que nos apasiona.',
  'Este año probamos de todo con IA. '+v('prompts','prompts enviados a IA')+'Probamos. Aprendimos. Volvimos a probar. Nuevas formas de investigar, pensar y diseñar. La IA nos ayudó a explorar. Lo mejor fue aprender juntos.',
