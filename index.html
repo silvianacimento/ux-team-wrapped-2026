@@ -269,17 +269,17 @@ function(){ // 4. Hablamos un montón
     x.restore()});
   // Alguien está escribiendo
   const p=back(r(3,.5));if(p>0){x.save();x.translate(W-M-140,1072);x.scale(p,p);x.fillStyle=K;x.beginPath();x.roundRect(0,-38,140,76,[38,38,8,38]);x.fill();for(let i=0;i<3;i++)circ(40+i*30,-6*Math.max(0,Math.sin(t*5-i*.8)),9,S);x.restore()}
-  txt('Porque entre tantas charlas, también construimos algo lindo como equipo.',M,1206,body(48,800),48,K,3.2,{lh:1.2});
+  txt('Porque entre tantas charlas, construimos algo lindo como equipo.',M,1206,body(48,800),48,K,3.2,{lh:1.2});
 },
 function(){ // 5. Perlitas del chat
   perlitas('Que nunca nos falte\nel humor',CHATS[0],V,[B,O]);
 },
-function(){ // 6. También pasó esto
-  perlitas('También pasó esto',CHATS[1],G,[G,K]);
+function(){ // 6. Esto pasó de verdad
+  perlitas('Esto pasó de verdad',CHATS[1],G,[G,K]);
 },
 function(){ // 7. Hablamos de todo
   const n=val('temasux');
-  txt('También hablamos de UX',M,130,disp(44,700),44,O,.1);
+  txt('Hablamos de UX, obvio',M,130,disp(44,700),44,O,.1);
   if(n!=null)big(n,M,180,L,300,G,.25);
   txt('Temas principales de conversación',M,n!=null?546:210,body(54,800),54,O,.9);
   chips(TEMAS_UX,n!=null?588:260,n!=null?74:92,n!=null?37:44,1.1);
@@ -287,9 +287,9 @@ function(){ // 7. Hablamos de todo
   txt('pero siempre encontramos cómo resolverlo juntos.',M,1212,body(46,800),46,G,3.2,{lh:1.16});
 },
 function(){ // 8. Hablamos de temas más importantes también
-  const z=fitSize('nuestras pasiones',L,120);
-  txt('Y también\nhablamos de\nnuestras pasiones',M-4,88+z*.78,disp(z),z,G,.1,{lh:1.12});
-  txt('Fuera del trabajo, también hay mucho para charlar',M,446,body(44,800),44,O,.7,{lh:1.18});
+  const z=fitSize('de nuestras',L,100);
+  txt('Y hablamos\nde nuestras\npasiones',M-4,88+z*.78,disp(z),z,G,.1,{lh:1.12});
+  txt('Fuera del trabajo hay mucho para charlar',M,482,body(44,800),44,O,.7,{lh:1.18});
   // Una ficha por pasión, con su dibujo
   const tw=(L-20)/2,th=270;
   TEMAS.forEach((s,i)=>{const p=back(r(1.1+i*.25,.6));if(p<=0)return;const [c,ink]=[[S,K],[O,K],[G,K],[V,O]][i];
@@ -297,7 +297,7 @@ function(){ // 8. Hablamos de temas más importantes también
     x.save();x.translate(0,-32);ICON[i](ink);x.restore();
     x.font=body(44,800);x.fillStyle=ink;x.textAlign='center';x.textBaseline='alphabetic';x.fillText(s,0,th/2-32);x.restore()});
   txt('No todo es UX, por suerte.',M,1210,body(48,800),48,O,2.6);
-  txt('También nos une lo que nos apasiona.',M,1270,body(48,800),48,G,2.9);
+  txt('Nos une lo que nos apasiona.',M,1270,body(48,800),48,G,2.9);
 },
 function(){ // 9. Este año probamos de todo con IA
   const n=val('prompts');
@@ -356,10 +356,10 @@ const ALT=()=>{const v=(k,l)=>{const n=val(k);return n==null?'':(typeof n==='str
  'UX Team Wrapped 2026. Belu, Pablo y Sil. Un año de ideas, pruebas y charlas. Lo mejor fue compartirlo entre los tres.',
  '3 personas. Distintas miradas. Un mismo equipo.',
  'Las dailies de siempre. '+v('dailies','dailies programadas')+v('minutos','minutos reservados para encontrarnos')+'Para compartir ideas, dudas y resolver cosas. Y en esas charlas aprendimos a pensar juntos.',
- 'Hablamos un montón. '+v('mensajes','mensajes compartidos')+'Preguntas. Ideas. Revisiones. Decisiones. Y algún que otro meme. Porque entre tantas charlas, también construimos algo lindo como equipo.',
- ...['Que nunca nos falte el humor','También pasó esto'].map((h,i)=>h+'. '+CHATS[i].map(c=>c.f+'. '+c.m.map(m=>m[0]+': '+m[1]).join('. ')+'. '+c.r).join(' ')),
- 'También hablamos de UX. '+v('temasux','temas principales de conversación')+TEMAS_UX.join(', ')+'. A veces pensamos distinto, debatimos un montón, pero siempre encontramos cómo resolverlo juntos.',
- 'Y también hablamos de nuestras pasiones. Fuera del trabajo, también hay mucho para charlar. '+TEMAS.join(', ')+'. No todo es UX, por suerte. También nos une lo que nos apasiona.',
+ 'Hablamos un montón. '+v('mensajes','mensajes compartidos')+'Preguntas. Ideas. Revisiones. Decisiones. Y algún que otro meme. Porque entre tantas charlas, construimos algo lindo como equipo.',
+ ...['Que nunca nos falte el humor','Esto pasó de verdad'].map((h,i)=>h+'. '+CHATS[i].map(c=>c.f+'. '+c.m.map(m=>m[0]+': '+m[1]).join('. ')+'. '+c.r).join(' ')),
+ 'Hablamos de UX, obvio. '+v('temasux','temas principales de conversación')+TEMAS_UX.join(', ')+'. A veces pensamos distinto, debatimos un montón, pero siempre encontramos cómo resolverlo juntos.',
+ 'Y hablamos de nuestras pasiones. Fuera del trabajo hay mucho para charlar. '+TEMAS.join(', ')+'. No todo es UX, por suerte. Nos une lo que nos apasiona.',
  'Este año probamos de todo con IA. '+v('prompts','prompts enviados a IA')+'Probamos. Aprendimos. Volvimos a probar. Nuevas formas de investigar, pensar y diseñar. La IA nos ayudó a explorar. Lo mejor fue aprender juntos.',
  '¿Cuál fue nuestro mayor logro de 2026? Fue el equipo. Si 2026 nos enseñó algo, es que las mejores experiencias también se diseñan en equipo.',
  '¿Qué va a pasar con UX? Ni idea, jajaja. Pero mientras tanto, acá estamos los tres, dando lo mejor.',
