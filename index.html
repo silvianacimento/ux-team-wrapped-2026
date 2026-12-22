@@ -331,10 +331,14 @@ function(){ // 11. Qué va a pasar
   txt('¿Qué va a pasar con UX?',M-2,144,disp(q,700),q,O,.1);
   txt('Ni idea, jajaja.',M-4,276,disp(z),z,G,.6);
   txt('Pero mientras tanto, acá estamos los tres, dando lo mejor.',M,386,body(54,800),54,O,1.1,{lh:1.2});
-  // Los tres llegan por separado y terminan pegados
-  const k=1-ease(r(1.7,1.2)),y=700;
-  circ(W/2-236-k*560,y+wob(9,1.6),142,S);circ(W/2+236+k*560,y+wob(9,1.6,2),142,O);sq(W/2,y+k*900+wob(9,1.6,1),126,.1+k*2+wob(.04,1.1),G);
-  big('JUNTOS.',M,956,L,300,O,2.7);
+  // Los tres llegan por separado, terminan pegados y se ríen
+  const k=1-ease(r(1.7,1.2)),j=n=>-Math.abs(Math.sin(t*4.2+n*.9))*16*r(2.9,.5);
+  const face=(cx,cy,e)=>{const p=back(r(2.7+e*.15,.4));if(p<=0)return;x.save();x.translate(cx,cy);x.scale(p,p);x.strokeStyle=x.fillStyle=K;x.lineWidth=15;x.lineCap='round';
+    for(const g of[-1,1]){x.beginPath();x.arc(g*66,-22,29,Math.PI*1.1,Math.PI*1.9);x.stroke()}
+    x.beginPath();x.arc(0,26,60,0,Math.PI);x.closePath();x.fill();x.save();x.clip();circ(0,96,38,V);x.restore();x.restore()};
+  const a=[262-k*620,866+j(0)],b=[818+k*620,866+j(2)],c=[W/2,1040+k*700+j(1)];
+  circ(a[0],a[1],226,S);circ(b[0],b[1],226,O);face(a[0]-14,a[1]-28,0);face(b[0]+14,b[1]-28,2);
+  sq(c[0],c[1],192,.07+k*2+wob(.03,2.1),G);face(c[0],c[1]+4,1);
 },
 function(){ // 12. Gracias
   // Papelitos con las formas del equipo
@@ -358,7 +362,7 @@ const ALT=()=>{const v=(k,l)=>{const n=val(k);return n==null?'':(typeof n==='str
  'Y también hablamos de nuestras pasiones. Fuera del trabajo, también hay mucho para charlar. '+TEMAS.join(', ')+'. No todo es UX, por suerte. También nos une lo que nos apasiona.',
  'Este año probamos de todo con IA. '+v('prompts','prompts enviados a IA')+'Probamos. Aprendimos. Volvimos a probar. Nuevas formas de investigar, pensar y diseñar. La IA nos ayudó a explorar. Lo mejor fue aprender juntos.',
  '¿Cuál fue nuestro mayor logro de 2026? Fue el equipo. Si 2026 nos enseñó algo, es que las mejores experiencias también se diseñan en equipo.',
- '¿Qué va a pasar con UX? Ni idea, jajaja. Pero mientras tanto, acá estamos los tres, dando lo mejor. Juntos.',
+ '¿Qué va a pasar con UX? Ni idea, jajaja. Pero mientras tanto, acá estamos los tres, dando lo mejor.',
  'Gracias por este 2026. Sil.']};
 function draw(ctx,i,time){x=ctx;t=time;x.save();x.beginPath();x.rect(0,0,W,H);x.clip();x.fillStyle=BG[i];x.fillRect(0,0,W,H);slides[i]();x.restore()}
 
